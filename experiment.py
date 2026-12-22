@@ -7,6 +7,9 @@ import torch
 from data import acquire_labels, read_idx, PILOT_SEED
 from model import TeachingCNN
 from filters import select_pseudo_labels
+from runtime import (
+    DEVICE, RUN_ROOT, cpu_state_dict, runtime_info
+)
 
 from train import (
     train_student,
@@ -19,8 +22,8 @@ from train import (
 
 ROOT = Path(__file__).resolve().parent
 
-RESULTS_DIR = ROOT / "results"
-CHECKPOINT_DIR = ROOT / "checkpoints"
+RESULTS_DIR = RUN_ROOT / "results"
+CHECKPOINT_DIR = RUN_ROOT / "checkpoints"
 
 UPDATES = 500
 BATCH_SIZE = 64
@@ -68,7 +71,7 @@ def predict_probabilities(
 
             batch = prepare_images(batch)
 
-        logits = model(batch)
+        logits = model(batch.to(DEVICE))
 
         probabilities.append(
             torch.softmax(logits, dim=1).cpu()
@@ -107,7 +110,7 @@ def run_training_pilot(smoke=False):
     pool_images = all_images[pool_ids]
 
     # Reuse the teacher from the completed supervised pilot
-    teacher = TeachingCNN()
+    teacher = TeachingCNN().to(DEVICE)
 
     checkpoint = (
         CHECKPOINT_DIR /
@@ -407,7 +410,7 @@ def run_round_zero():
         }
 
         artifact = {
-            "state_dict": teacher.state_dict(),
+            "state_dict": cpu_state_dict(teacher),
             "pool_ids": pool_ids,
             "probabilities": probabilities,
             "metadata": metadata
@@ -476,6 +479,7 @@ CAP_FACTOR = 1.25
 def final_config():
     """Every final branch follows the same prespecified training settings."""
     return {
+        "runtime": runtime_info(),
         "seeds": FINAL_SEEDS,
         "updates": UPDATES,
         "batch_size": BATCH_SIZE,
@@ -516,7 +520,7 @@ def load_artifact(path):
 
 
 def load_teacher(artifact):
-    model = TeachingCNN()
+    model = TeachingCNN().to(DEVICE)
     model.load_state_dict(artifact["state_dict"])
     return model
 
@@ -629,7 +633,7 @@ def verification_context(seed, round_number, teacher, pool_images,
             started = time.perf_counter()
             predictions.append(predict_probabilities(model, pool_images))
             auxiliary_inference_seconds += time.perf_counter() - started
-            auxiliary_states.append(model.state_dict())
+            auxiliary_states.append(cpu_state_dict(model))
         ensemble_probs = torch.stack(predictions)
 
     artifact = {
@@ -819,7 +823,7 @@ def train_branch_round(seed, branch, round_number, parent, data, pool_images,
     }
 
     artifact = {
-        "state_dict": model.state_dict(), "pool_ids": pool_ids,
+        "state_dict": cpu_state_dict(model), "pool_ids": pool_ids,
         "probabilities": student_probabilities,
         "selected_positions": positions, "committed_ids": pool_ids[positions],
         "committed_labels": pseudo_labels,
@@ -988,13 +992,17 @@ def freeze_final():
                         "stop_reason": stop["reason"]})
 
     sources = [ROOT / x for x in (
-        "data.py", "model.py", "train.py", "filters.py", "experiment.py", "PROTOCOL.md"
+        "data.py", "model.py", "train.py", "filters.py", "experiment.py", "runtime.py", "PROTOCOL.md"
     )]
     paths = sources + list((CHECKPOINT_DIR / "final").rglob("*.pt")) + [
         p for p in base.rglob("*.json") if p.name != "frozen.json"
     ]
     hashes = {
-        p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        (
+            "source/" + p.relative_to(ROOT).as_posix()
+            if p in sources
+            else p.relative_to(RUN_ROOT).as_posix()
+        ): hashlib.sha256(p.read_bytes()).hexdigest()
         for p in sorted(paths)
     }
     write_json(base / "frozen.json", {
@@ -1027,6 +1035,7 @@ if __name__ == "__main__":
 
     if args.round_zero:
         ensure_unfrozen()
+        register_plan()
         run_round_zero()
     elif args.screen_smoke:
         run_screen(smoke=True)
@@ -1040,6 +1049,7 @@ if __name__ == "__main__":
         if seeds is not None:
             parser.error("--all-final requires all three seeds; omit --seed")
         ensure_unfrozen()
+        register_plan()
         run_round_zero()
         run_screen()
         run_main()

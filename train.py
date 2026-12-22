@@ -10,12 +10,16 @@ import torch.nn.functional as F
 
 from data import acquire_labels, PILOT_SEED
 from model import TeachingCNN
+from runtime import (
+    DEVICE, RUN_ROOT, synchronize,
+    cpu_state_dict, runtime_info
+)
 
 
 ROOT = Path(__file__).resolve().parent
 
-RESULTS_DIR = ROOT / "results"
-CHECKPOINT_DIR = ROOT / "checkpoints"
+RESULTS_DIR = RUN_ROOT / "results"
+CHECKPOINT_DIR = RUN_ROOT / "checkpoints"
 
 
 def set_seed(seed):
@@ -123,7 +127,8 @@ def evaluate(model, images, labels):
 
     model.eval()
 
-    logits = model(prepare_images(images))
+    logits = model(prepare_images(images).to(DEVICE))
+    labels = labels.to(DEVICE)
 
     loss = F.cross_entropy(logits, labels).item()
 
@@ -157,6 +162,8 @@ def train_supervised(
     if initial_model is not None:
         model.load_state_dict(initial_model.state_dict())
 
+    model = model.to(DEVICE)
+
     optimizer = torch.optim.AdamW(
         model.parameters(),
         lr=learning_rate,
@@ -178,6 +185,7 @@ def train_supervised(
     running_loss = 0.0
     interval_count = 0
 
+    synchronize()
     start_time = time.perf_counter()
 
     for update in range(1, updates + 1):
@@ -196,7 +204,8 @@ def train_supervised(
             strong=False
         )
 
-        batch_labels = labels[indices]
+        batch_images = batch_images.to(DEVICE)
+        batch_labels = labels[indices].to(DEVICE)
 
         optimizer.zero_grad()
 
@@ -251,6 +260,7 @@ def train_supervised(
             running_loss = 0.0
             interval_count = 0
 
+    synchronize()
     elapsed = time.perf_counter() - start_time
 
     print(f"Training time: {elapsed:.2f} seconds")
@@ -295,6 +305,8 @@ def train_student(
     if initial_model is not None:
         model.load_state_dict(initial_model.state_dict())
 
+    model = model.to(DEVICE)
+
     # Same optimizer and schedule as supervised training
     optimizer = torch.optim.AdamW(
         model.parameters(),
@@ -326,6 +338,7 @@ def train_student(
     running_pseudo_loss = 0.0
     interval_count = 0
 
+    synchronize()
     start_time = time.perf_counter()
 
     for update in range(1, updates + 1):
@@ -363,7 +376,7 @@ def train_student(
         batch_images = torch.cat([
             real_batch,
             pseudo_batch
-        ], dim=0)
+        ], dim=0).to(DEVICE)
 
         optimizer.zero_grad()
 
@@ -374,12 +387,12 @@ def train_student(
 
         real_loss = criterion(
             real_logits,
-            real_labels[real_indices]
+            real_labels[real_indices].to(DEVICE)
         )
 
         pseudo_loss = criterion(
             pseudo_logits,
-            pseudo_labels[pseudo_indices]
+            pseudo_labels[pseudo_indices].to(DEVICE)
         )
 
         # Reduce the influence of potentially incorrect pseudo-labels.
@@ -443,6 +456,7 @@ def train_student(
             running_pseudo_loss = 0.0
             interval_count = 0
 
+    synchronize()
     elapsed = time.perf_counter() - start_time
 
     print(f"Student training time: {elapsed:.2f} seconds")
@@ -497,7 +511,7 @@ def main():
         )
 
         torch.save(
-            model.state_dict(),
+            cpu_state_dict(model),
             CHECKPOINT_DIR / f"{run_name}.pt"
         )
 
