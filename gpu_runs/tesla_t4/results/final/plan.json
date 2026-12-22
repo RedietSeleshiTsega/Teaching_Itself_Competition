@@ -1,0 +1,67 @@
+{
+  "runtime": {
+    "device": "cuda",
+    "torch_version": "2.14.1+cu130",
+    "gpu_name": "Tesla T4",
+    "cuda_version": "13.0",
+    "cpu_threads": 4
+  },
+  "seeds": [
+    101,
+    137,
+    173
+  ],
+  "updates": 500,
+  "batch_size": 64,
+  "pseudo_weight": 0.5,
+  "cap_factor": 1.25,
+  "acceptance_schedule": [
+    5000,
+    10000,
+    15000,
+    20000,
+    25000,
+    30000,
+    35000,
+    40000
+  ],
+  "screen_branches": [
+    "augmentation_cap",
+    "confidence",
+    "confidence_cap",
+    "random",
+    "random_cap",
+    "margin",
+    "margin_cap",
+    "entropy",
+    "entropy_cap",
+    "augmentation",
+    "ensemble",
+    "ensemble_cap",
+    "supervised_only"
+  ],
+  "main_branches": [
+    "augmentation_cap",
+    "confidence",
+    "confidence_cap",
+    "random",
+    "supervised_only"
+  ],
+  "primary_branch": "augmentation_cap",
+  "thresholds": {
+    "threshold_000": 0.0,
+    "threshold_080": 0.8,
+    "threshold_095": 0.95
+  },
+  "threshold_rounds": 3,
+  "max_rounds": 8,
+  "stability_threshold": 0.02,
+  "stability_patience": 2,
+  "warm_start": true,
+  "strong_pseudo_augmentation": true,
+  "verification_views": 2,
+  "auxiliary_seed_offsets": [
+    100000,
+    200000
+  ]
+}

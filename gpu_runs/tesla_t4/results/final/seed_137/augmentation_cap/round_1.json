@@ -1,0 +1,84 @@
+{
+  "seed": 137,
+  "branch": "augmentation_cap",
+  "round": 1,
+  "fit_seed": 1137,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 5000,
+  "acceptance_fraction": 0.08347245409015025,
+  "accepted_class_counts": [
+    553,
+    625,
+    625,
+    538,
+    111,
+    625,
+    48,
+    625,
+    625,
+    625
+  ],
+  "requested_cap": 625,
+  "effective_cap": 625,
+  "teacher_accepted_mean_confidence": 0.9916199445724487,
+  "student_mean_confidence": 0.8869008421897888,
+  "student_class_counts": [
+    3440,
+    5630,
+    9938,
+    8091,
+    3573,
+    5806,
+    5155,
+    7607,
+    6002,
+    4658
+  ],
+  "prediction_change_rate": 0.09560935199260712,
+  "selection_seconds": 0.023963869999988674,
+  "training_seconds": 4.086004029999913,
+  "inference_seconds": 0.7801003800000217,
+  "verification_view_seconds": 3.797655057999691,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.0799251795373857,
+      "real_loss": 0.08954345792531967,
+      "pseudo_loss": 0.06068861620500684,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.0421911225374788,
+      "real_loss": 0.047344181425869464,
+      "pseudo_loss": 0.03188500182237476,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.027261710073798896,
+      "real_loss": 0.029357990911230446,
+      "pseudo_loss": 0.02306914601009339,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.013693849705159664,
+      "real_loss": 0.014657175564207137,
+      "pseudo_loss": 0.011767196571454405,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.01430540301837027,
+      "real_loss": 0.014425195553340018,
+      "pseudo_loss": 0.014065816223155708,
+      "learning_rate": 1e-05
+    }
+  ]
+}

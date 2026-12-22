@@ -1,0 +1,84 @@
+{
+  "seed": 173,
+  "branch": "confidence_cap",
+  "round": 5,
+  "fit_seed": 5173,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 25000,
+  "acceptance_fraction": 0.41736227045075125,
+  "accepted_class_counts": [
+    3125,
+    3125,
+    1995,
+    2793,
+    1980,
+    1666,
+    1726,
+    3125,
+    2340,
+    3125
+  ],
+  "requested_cap": 3125,
+  "effective_cap": 3125,
+  "teacher_accepted_mean_confidence": 0.9985752105712891,
+  "student_mean_confidence": 0.9039250016212463,
+  "student_class_counts": [
+    7999,
+    5026,
+    9083,
+    6115,
+    4906,
+    3976,
+    6962,
+    7130,
+    3572,
+    5131
+  ],
+  "prediction_change_rate": 0.08482471108436584,
+  "selection_seconds": 0.020700072000181535,
+  "training_seconds": 3.812185854999825,
+  "inference_seconds": 0.7674425819996031,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.06168839040212333,
+      "real_loss": 0.036680460628122094,
+      "pseudo_loss": 0.11170424443669617,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.04246095398440957,
+      "real_loss": 0.024411714519374073,
+      "pseudo_loss": 0.07855942932888865,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.030257056173868476,
+      "real_loss": 0.0143208749149926,
+      "pseudo_loss": 0.062129416521638635,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.027083633281290532,
+      "real_loss": 0.012219072353327648,
+      "pseudo_loss": 0.05681275233160704,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.02266871277242899,
+      "real_loss": 0.008755117319524289,
+      "pseudo_loss": 0.05049590141046792,
+      "learning_rate": 1e-05
+    }
+  ]
+}

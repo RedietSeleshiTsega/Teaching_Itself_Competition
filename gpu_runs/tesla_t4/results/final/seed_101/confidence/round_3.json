@@ -1,0 +1,84 @@
+{
+  "seed": 101,
+  "branch": "confidence",
+  "round": 3,
+  "fit_seed": 3101,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 15000,
+  "acceptance_fraction": 0.25041736227045075,
+  "accepted_class_counts": [
+    137,
+    3329,
+    93,
+    2395,
+    412,
+    339,
+    838,
+    3196,
+    3964,
+    297
+  ],
+  "requested_cap": null,
+  "effective_cap": null,
+  "teacher_accepted_mean_confidence": 0.9997816681861877,
+  "student_mean_confidence": 0.8975439667701721,
+  "student_class_counts": [
+    2742,
+    5742,
+    3498,
+    6500,
+    6423,
+    3650,
+    9427,
+    8201,
+    10152,
+    3565
+  ],
+  "prediction_change_rate": 0.06387311965227127,
+  "selection_seconds": 0.022920980999970197,
+  "training_seconds": 4.4375475840001855,
+  "inference_seconds": 0.7691027430000759,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.042751776948571206,
+      "real_loss": 0.041944976150989535,
+      "pseudo_loss": 0.04436537484172732,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.026699816728942095,
+      "real_loss": 0.02460406495258212,
+      "pseudo_loss": 0.03089131842250936,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.016777647146955132,
+      "real_loss": 0.01592286384664476,
+      "pseudo_loss": 0.018487212259788065,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.013199899739120155,
+      "real_loss": 0.011923072750214488,
+      "pseudo_loss": 0.01575355260865763,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.010056157242506742,
+      "real_loss": 0.008483600029721856,
+      "pseudo_loss": 0.013201270953286439,
+      "learning_rate": 1e-05
+    }
+  ]
+}

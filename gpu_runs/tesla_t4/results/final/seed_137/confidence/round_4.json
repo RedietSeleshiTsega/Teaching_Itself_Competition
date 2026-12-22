@@ -1,0 +1,84 @@
+{
+  "seed": 137,
+  "branch": "confidence",
+  "round": 4,
+  "fit_seed": 4137,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 20000,
+  "acceptance_fraction": 0.333889816360601,
+  "accepted_class_counts": [
+    234,
+    3697,
+    2584,
+    4957,
+    62,
+    884,
+    95,
+    3131,
+    3718,
+    638
+  ],
+  "requested_cap": null,
+  "effective_cap": null,
+  "teacher_accepted_mean_confidence": 0.9999091625213623,
+  "student_mean_confidence": 0.9159057140350342,
+  "student_class_counts": [
+    2411,
+    5414,
+    8561,
+    14220,
+    2463,
+    4621,
+    3115,
+    7617,
+    7604,
+    3874
+  ],
+  "prediction_change_rate": 0.05906510725617409,
+  "selection_seconds": 0.008948558000156481,
+  "training_seconds": 3.891243318999841,
+  "inference_seconds": 0.7632989700000508,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.03817299257963896,
+      "real_loss": 0.03374392500612885,
+      "pseudo_loss": 0.04703112434828654,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.024296860811300575,
+      "real_loss": 0.01631626263493672,
+      "pseudo_loss": 0.04025805485900492,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.015624363203532993,
+      "real_loss": 0.009889042335562408,
+      "pseudo_loss": 0.027095003529102542,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.012006507000187412,
+      "real_loss": 0.006464417540701106,
+      "pseudo_loss": 0.023090684628114103,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.010820314279990272,
+      "real_loss": 0.005479960044613108,
+      "pseudo_loss": 0.021501021466683597,
+      "learning_rate": 1e-05
+    }
+  ]
+}

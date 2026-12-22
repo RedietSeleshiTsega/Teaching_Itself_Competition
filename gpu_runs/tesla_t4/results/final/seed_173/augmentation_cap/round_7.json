@@ -1,0 +1,84 @@
+{
+  "seed": 173,
+  "branch": "augmentation_cap",
+  "round": 7,
+  "fit_seed": 7173,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 35000,
+  "acceptance_fraction": 0.5843071786310517,
+  "accepted_class_counts": [
+    3247,
+    4375,
+    2540,
+    4201,
+    2980,
+    3609,
+    1169,
+    4375,
+    4306,
+    4198
+  ],
+  "requested_cap": 4375,
+  "effective_cap": 4375,
+  "teacher_accepted_mean_confidence": 0.988555371761322,
+  "student_mean_confidence": 0.9277936816215515,
+  "student_class_counts": [
+    6296,
+    5273,
+    5316,
+    6469,
+    6257,
+    4796,
+    6923,
+    7405,
+    5387,
+    5778
+  ],
+  "prediction_change_rate": 0.042671117931604385,
+  "selection_seconds": 0.045338740999795846,
+  "training_seconds": 4.372471208999741,
+  "inference_seconds": 0.7610658379999222,
+  "verification_view_seconds": 3.5872341719996257,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.04598668907303363,
+      "real_loss": 0.02765501551795751,
+      "pseudo_loss": 0.08265003155916929,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.029301672345027327,
+      "real_loss": 0.010487312014447525,
+      "pseudo_loss": 0.0669303909689188,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.02193637735210359,
+      "real_loss": 0.0077812479063868525,
+      "pseudo_loss": 0.05024663470219821,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.015605548564344644,
+      "real_loss": 0.004835620742524043,
+      "pseudo_loss": 0.037145402720198034,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.01355188749730587,
+      "real_loss": 0.004433987538213842,
+      "pseudo_loss": 0.03178768616169691,
+      "learning_rate": 1e-05
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "seed": 173,
+  "branch": "confidence",
+  "round": 5,
+  "fit_seed": 5173,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 25000,
+  "acceptance_fraction": 0.41736227045075125,
+  "accepted_class_counts": [
+    4197,
+    4457,
+    1009,
+    1732,
+    1104,
+    1042,
+    763,
+    4526,
+    2938,
+    3232
+  ],
+  "requested_cap": null,
+  "effective_cap": null,
+  "teacher_accepted_mean_confidence": 0.9992979764938354,
+  "student_mean_confidence": 0.9025890827178955,
+  "student_class_counts": [
+    9826,
+    5644,
+    6205,
+    6052,
+    4715,
+    3372,
+    5713,
+    8514,
+    4634,
+    5225
+  ],
+  "prediction_change_rate": 0.0706510841846466,
+  "selection_seconds": 0.01254879299995082,
+  "training_seconds": 4.354855870000392,
+  "inference_seconds": 0.7719385949999378,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.05557052850723267,
+      "real_loss": 0.04110578656662255,
+      "pseudo_loss": 0.08450000735931099,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.030709744496271014,
+      "real_loss": 0.017767002659384162,
+      "pseudo_loss": 0.056595224658958616,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.020997687750495972,
+      "real_loss": 0.012160361183341593,
+      "pseudo_loss": 0.03867233898025006,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.019687625986989588,
+      "real_loss": 0.009214344103820622,
+      "pseudo_loss": 0.04063418781850487,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.015533115544822068,
+      "real_loss": 0.0069966974877752365,
+      "pseudo_loss": 0.032605950310826304,
+      "learning_rate": 1e-05
+    }
+  ]
+}

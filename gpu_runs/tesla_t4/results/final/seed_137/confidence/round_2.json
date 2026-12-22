@@ -1,0 +1,84 @@
+{
+  "seed": 137,
+  "branch": "confidence",
+  "round": 2,
+  "fit_seed": 2137,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 10000,
+  "acceptance_fraction": 0.1669449081803005,
+  "accepted_class_counts": [
+    96,
+    2504,
+    916,
+    1713,
+    18,
+    904,
+    20,
+    628,
+    2682,
+    519
+  ],
+  "requested_cap": null,
+  "effective_cap": null,
+  "teacher_accepted_mean_confidence": 0.9998351335525513,
+  "student_mean_confidence": 0.902687668800354,
+  "student_class_counts": [
+    3479,
+    5616,
+    9037,
+    10679,
+    2713,
+    5775,
+    4292,
+    7080,
+    6927,
+    4302
+  ],
+  "prediction_change_rate": 0.07737896591424942,
+  "selection_seconds": 0.008838859000206867,
+  "training_seconds": 4.2435702600000695,
+  "inference_seconds": 0.7810056980001718,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.0419759437488392,
+      "real_loss": 0.043740823566913604,
+      "pseudo_loss": 0.038446180580649525,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.026812010910362005,
+      "real_loss": 0.0269605763326399,
+      "pseudo_loss": 0.026514877369627356,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.011867291070520878,
+      "real_loss": 0.011309634007047861,
+      "pseudo_loss": 0.012982604237622581,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.010328833295498044,
+      "real_loss": 0.008286865837872028,
+      "pseudo_loss": 0.01441276743193157,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.008166249960195273,
+      "real_loss": 0.008070351069327443,
+      "pseudo_loss": 0.008358046921202913,
+      "learning_rate": 1e-05
+    }
+  ]
+}

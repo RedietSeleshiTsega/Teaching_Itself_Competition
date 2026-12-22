@@ -1,0 +1,84 @@
+{
+  "seed": 137,
+  "branch": "confidence",
+  "round": 5,
+  "fit_seed": 5137,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 25000,
+  "acceptance_fraction": 0.41736227045075125,
+  "accepted_class_counts": [
+    226,
+    4072,
+    3643,
+    6208,
+    317,
+    1122,
+    220,
+    3961,
+    4242,
+    989
+  ],
+  "requested_cap": null,
+  "effective_cap": null,
+  "teacher_accepted_mean_confidence": 0.9997925162315369,
+  "student_mean_confidence": 0.9151631593704224,
+  "student_class_counts": [
+    2207,
+    5431,
+    8499,
+    14676,
+    2686,
+    3949,
+    3007,
+    8052,
+    8078,
+    3315
+  ],
+  "prediction_change_rate": 0.05691152065992355,
+  "selection_seconds": 0.00851499899999908,
+  "training_seconds": 4.298648827999841,
+  "inference_seconds": 0.8079290249997939,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.03802818637341261,
+      "real_loss": 0.024041535775177182,
+      "pseudo_loss": 0.06600148346740753,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.03444384295493364,
+      "real_loss": 0.017659088163636625,
+      "pseudo_loss": 0.06801334886346012,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.025999247217550873,
+      "real_loss": 0.012243069680407644,
+      "pseudo_loss": 0.053511600319761786,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.013757816299330443,
+      "real_loss": 0.006159661099081859,
+      "pseudo_loss": 0.02895412570796907,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.010496025388129056,
+      "real_loss": 0.0048674317635595795,
+      "pseudo_loss": 0.02175321164657362,
+      "learning_rate": 1e-05
+    }
+  ]
+}

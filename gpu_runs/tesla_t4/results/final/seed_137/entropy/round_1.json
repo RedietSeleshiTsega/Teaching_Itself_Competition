@@ -1,0 +1,84 @@
+{
+  "seed": 137,
+  "branch": "entropy",
+  "round": 1,
+  "fit_seed": 1137,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 5000,
+  "acceptance_fraction": 0.08347245409015025,
+  "accepted_class_counts": [
+    9,
+    1688,
+    183,
+    258,
+    0,
+    1519,
+    3,
+    38,
+    1145,
+    157
+  ],
+  "requested_cap": null,
+  "effective_cap": null,
+  "teacher_accepted_mean_confidence": 0.9991995096206665,
+  "student_mean_confidence": 0.8841049075126648,
+  "student_class_counts": [
+    3607,
+    5885,
+    9058,
+    9077,
+    2884,
+    7090,
+    5123,
+    6328,
+    6354,
+    4494
+  ],
+  "prediction_change_rate": 0.08604340255260468,
+  "selection_seconds": 0.014557651999894006,
+  "training_seconds": 3.934032773999661,
+  "inference_seconds": 0.7702483870002652,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.07274730844423175,
+      "real_loss": 0.0936621719226241,
+      "pseudo_loss": 0.030917575696948914,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.0415195344761014,
+      "real_loss": 0.05412469826638699,
+      "pseudo_loss": 0.016309203442651778,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.017340221009217203,
+      "real_loss": 0.021121486769989133,
+      "pseudo_loss": 0.009777687434107065,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.011962827565148472,
+      "real_loss": 0.014479236239567398,
+      "pseudo_loss": 0.006930009060306474,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.012309963344596326,
+      "real_loss": 0.014621136616915465,
+      "pseudo_loss": 0.0076876156544312835,
+      "learning_rate": 1e-05
+    }
+  ]
+}

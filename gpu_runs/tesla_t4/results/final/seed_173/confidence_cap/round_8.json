@@ -1,0 +1,84 @@
+{
+  "seed": 173,
+  "branch": "confidence_cap",
+  "round": 8,
+  "fit_seed": 8173,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 40000,
+  "acceptance_fraction": 0.667779632721202,
+  "accepted_class_counts": [
+    5000,
+    4787,
+    5000,
+    4572,
+    3448,
+    2166,
+    4201,
+    4502,
+    2353,
+    3971
+  ],
+  "requested_cap": 5000,
+  "effective_cap": 5000,
+  "teacher_accepted_mean_confidence": 0.9773291945457458,
+  "student_mean_confidence": 0.9053515195846558,
+  "student_class_counts": [
+    7804,
+    5205,
+    13899,
+    5796,
+    4702,
+    2177,
+    7312,
+    5009,
+    3181,
+    4815
+  ],
+  "prediction_change_rate": 0.06672787666320801,
+  "selection_seconds": 0.021388222000041424,
+  "training_seconds": 3.7674227690004045,
+  "inference_seconds": 0.7593524280000565,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.1017669240385294,
+      "real_loss": 0.03214131776243448,
+      "pseudo_loss": 0.24101812809705733,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.09526912650093436,
+      "real_loss": 0.03086092833429575,
+      "pseudo_loss": 0.22408551186323167,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.07069776771590114,
+      "real_loss": 0.01746999133611098,
+      "pseudo_loss": 0.1771533152088523,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.06250968044623732,
+      "real_loss": 0.014466826673597097,
+      "pseudo_loss": 0.15859538178890945,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.05912189569324255,
+      "real_loss": 0.01157146214041859,
+      "pseudo_loss": 0.15422275807708502,
+      "learning_rate": 1e-05
+    }
+  ]
+}

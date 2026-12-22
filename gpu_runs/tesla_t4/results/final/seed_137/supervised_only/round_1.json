@@ -1,0 +1,74 @@
+{
+  "seed": 137,
+  "branch": "supervised_only",
+  "round": 1,
+  "fit_seed": 1137,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 0,
+  "acceptance_fraction": 0.0,
+  "accepted_class_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "requested_cap": null,
+  "effective_cap": null,
+  "teacher_accepted_mean_confidence": null,
+  "student_mean_confidence": 0.8898577690124512,
+  "student_class_counts": [
+    4214,
+    5753,
+    9014,
+    6748,
+    3768,
+    7494,
+    5078,
+    6290,
+    6495,
+    5046
+  ],
+  "prediction_change_rate": 0.060166943818330765,
+  "selection_seconds": 2.6759999855130445e-05,
+  "training_seconds": 3.2879606129999956,
+  "inference_seconds": 0.777897146000214,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.07720156982541085,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.02228807269129902,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.012479502744972705,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.008678843262605368,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.007491691631730646,
+      "learning_rate": 1e-05
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "seed": 173,
+  "branch": "confidence_cap",
+  "round": 3,
+  "fit_seed": 3173,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 15000,
+  "acceptance_fraction": 0.25041736227045075,
+  "accepted_class_counts": [
+    1875,
+    1875,
+    596,
+    1842,
+    1303,
+    1119,
+    765,
+    1875,
+    1875,
+    1875
+  ],
+  "requested_cap": 1875,
+  "effective_cap": 1875,
+  "teacher_accepted_mean_confidence": 0.9989672303199768,
+  "student_mean_confidence": 0.8933766484260559,
+  "student_class_counts": [
+    8624,
+    4868,
+    5239,
+    6698,
+    5809,
+    3888,
+    6836,
+    7773,
+    4379,
+    5786
+  ],
+  "prediction_change_rate": 0.06133555993437767,
+  "selection_seconds": 0.018872399999963818,
+  "training_seconds": 4.025622693000059,
+  "inference_seconds": 0.7922764109998752,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.060320362616330385,
+      "real_loss": 0.05405729919672012,
+      "pseudo_loss": 0.07284648376516997,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.036327472068369386,
+      "real_loss": 0.027222279659472406,
+      "pseudo_loss": 0.05453785317949951,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.025405412563122808,
+      "real_loss": 0.01771532085724175,
+      "pseudo_loss": 0.0407855937234126,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.01809115254320204,
+      "real_loss": 0.013089853734709323,
+      "pseudo_loss": 0.028093748660758137,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.016891556843183934,
+      "real_loss": 0.012199939049314707,
+      "pseudo_loss": 0.02627479089424014,
+      "learning_rate": 1e-05
+    }
+  ]
+}

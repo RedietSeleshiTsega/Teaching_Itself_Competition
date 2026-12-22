@@ -1,0 +1,49 @@
+{
+  "seed": 137,
+  "round": 0,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "updates": 500,
+  "batch_size": 64,
+  "training_seconds": 3.1557198720001907,
+  "mean_confidence": 0.8382143378257751,
+  "predicted_class_counts": [
+    3585,
+    5769,
+    9297,
+    6682,
+    3112,
+    7898,
+    6284,
+    5961,
+    6127,
+    5185
+  ],
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.8428092712163925,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.230664976015687,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.10266886819154024,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.06404540343210101,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.05298171110451221,
+      "learning_rate": 1e-05
+    }
+  ]
+}

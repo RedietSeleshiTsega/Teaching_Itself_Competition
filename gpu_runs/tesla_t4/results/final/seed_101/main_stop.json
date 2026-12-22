@@ -1,0 +1,9 @@
+{
+  "seed": 101,
+  "primary_branch": "augmentation_cap",
+  "rounds_executed": 8,
+  "reason": "max_rounds",
+  "retained_round": 8,
+  "stability_streak": 0,
+  "max_rounds": 8
+}

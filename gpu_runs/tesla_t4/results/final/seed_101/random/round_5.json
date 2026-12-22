@@ -1,0 +1,84 @@
+{
+  "seed": 101,
+  "branch": "random",
+  "round": 5,
+  "fit_seed": 5101,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 25000,
+  "acceptance_fraction": 0.41736227045075125,
+  "accepted_class_counts": [
+    596,
+    2681,
+    1060,
+    2615,
+    2713,
+    1181,
+    4240,
+    1870,
+    6706,
+    1338
+  ],
+  "requested_cap": null,
+  "effective_cap": null,
+  "teacher_accepted_mean_confidence": 0.8861064314842224,
+  "student_mean_confidence": 0.8922945857048035,
+  "student_class_counts": [
+    1352,
+    6973,
+    2494,
+    5777,
+    7847,
+    2307,
+    9151,
+    4170,
+    17020,
+    2809
+  ],
+  "prediction_change_rate": 0.0727212056517601,
+  "selection_seconds": 0.011022423999747843,
+  "training_seconds": 3.8491910030002146,
+  "inference_seconds": 0.7710636150000028,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.19374921835958958,
+      "real_loss": 0.06382896739989519,
+      "pseudo_loss": 0.4535897046327591,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.17156984232366085,
+      "real_loss": 0.049983953423798085,
+      "pseudo_loss": 0.4147416038811207,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.15256879463791848,
+      "real_loss": 0.03853736862540245,
+      "pseudo_loss": 0.38063163340091705,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.14089378915727138,
+      "real_loss": 0.028175952062010765,
+      "pseudo_loss": 0.3663294523954391,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.141005694642663,
+      "real_loss": 0.026571607990190385,
+      "pseudo_loss": 0.36987385600805284,
+      "learning_rate": 1e-05
+    }
+  ]
+}

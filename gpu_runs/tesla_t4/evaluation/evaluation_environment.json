@@ -1,0 +1,7 @@
+{
+  "device": "cuda",
+  "torch_version": "2.14.1+cu130",
+  "gpu_name": "Tesla T4",
+  "cuda_version": "13.0",
+  "cpu_threads": 4
+}

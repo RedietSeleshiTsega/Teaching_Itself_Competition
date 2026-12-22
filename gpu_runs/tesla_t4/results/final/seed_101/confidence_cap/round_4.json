@@ -1,0 +1,84 @@
+{
+  "seed": 101,
+  "branch": "confidence_cap",
+  "round": 4,
+  "fit_seed": 4101,
+  "updates": 500,
+  "batch_size": 64,
+  "labelled_count": 100,
+  "pool_count": 59900,
+  "accepted_count": 20000,
+  "acceptance_fraction": 0.333889816360601,
+  "accepted_class_counts": [
+    538,
+    2500,
+    870,
+    2500,
+    2380,
+    1972,
+    2500,
+    2500,
+    2500,
+    1740
+  ],
+  "requested_cap": 2500,
+  "effective_cap": 2500,
+  "teacher_accepted_mean_confidence": 0.9989689588546753,
+  "student_mean_confidence": 0.9090977311134338,
+  "student_class_counts": [
+    2460,
+    5471,
+    3291,
+    6531,
+    7398,
+    4000,
+    10029,
+    7751,
+    8769,
+    4200
+  ],
+  "prediction_change_rate": 0.053639400750398636,
+  "selection_seconds": 0.01942757699998765,
+  "training_seconds": 4.049050308999995,
+  "inference_seconds": 0.7904185880001933,
+  "verification_view_seconds": 0.0,
+  "ensemble_extra_training_seconds": 0.0,
+  "ensemble_extra_inference_seconds": 0.0,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.04100311612710357,
+      "real_loss": 0.031268948717042805,
+      "pseudo_loss": 0.06047144796699286,
+      "learning_rate": 0.0009054634122155983
+    },
+    {
+      "update": 200,
+      "train_loss": 0.036164245158433916,
+      "real_loss": 0.027339363081846386,
+      "pseudo_loss": 0.053814005753956735,
+      "learning_rate": 0.0006579634122155985
+    },
+    {
+      "update": 300,
+      "train_loss": 0.027674611541442573,
+      "real_loss": 0.01754119941731915,
+      "pseudo_loss": 0.04794143358012661,
+      "learning_rate": 0.0003520365877844007
+    },
+    {
+      "update": 400,
+      "train_loss": 0.016962507478892802,
+      "real_loss": 0.009129176831338555,
+      "pseudo_loss": 0.03262916724663228,
+      "learning_rate": 0.00010453658778440098
+    },
+    {
+      "update": 500,
+      "train_loss": 0.013272964491043239,
+      "real_loss": 0.005923196348594502,
+      "pseudo_loss": 0.027972499709576368,
+      "learning_rate": 1e-05
+    }
+  ]
+}
