@@ -1,0 +1,43 @@
+{
+  "seed": 2026,
+  "updates": 500,
+  "batch_size": 64,
+  "training_seconds": 27.043033500027377,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.8598066511750221,
+      "learning_rate": 0.0009054634122155983,
+      "validation_loss": 1.0132302045822144,
+      "validation_accuracy": 0.699999988079071
+    },
+    {
+      "update": 200,
+      "train_loss": 0.26915162429213524,
+      "learning_rate": 0.0006579634122155986,
+      "validation_loss": 0.9565359950065613,
+      "validation_accuracy": 0.699999988079071
+    },
+    {
+      "update": 300,
+      "train_loss": 0.13050955973565578,
+      "learning_rate": 0.00035203658778440076,
+      "validation_loss": 0.7762852907180786,
+      "validation_accuracy": 0.800000011920929
+    },
+    {
+      "update": 400,
+      "train_loss": 0.07562638249248266,
+      "learning_rate": 0.00010453658778440095,
+      "validation_loss": 0.6936931014060974,
+      "validation_accuracy": 0.800000011920929
+    },
+    {
+      "update": 500,
+      "train_loss": 0.06139625746756792,
+      "learning_rate": 1e-05,
+      "validation_loss": 0.7189391851425171,
+      "validation_accuracy": 0.800000011920929
+    }
+  ]
+}
