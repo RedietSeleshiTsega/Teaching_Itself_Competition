@@ -42,3 +42,37 @@ without accessing test accuracy.
 
 The remaining experimental settings will be finalized
 before any final hidden-label evaluation.
+
+## Student training strategy ablation
+
+The same 5,000 confidence-selected pseudo-labels will be
+used for all pseudo-labelled student configurations.
+
+Each student receives 500 optimizer updates and the same
+training seed.
+
+### Hypotheses
+
+- Fresh initialization may reduce the inheritance of
+  teacher errors.
+- Warm initialization may preserve useful learned features.
+- Strong augmentation may improve generalization.
+- Reduced pseudo-label weighting may limit the influence
+  of incorrect pseudo-labels.
+- Supervised-only retraining determines whether observed
+  gains are caused simply by additional training.
+
+### Selection rule
+
+The default student configuration is fresh initialization,
+strong pseudo-label augmentation and pseudo-label weight 0.5.
+
+An alternative will replace the default only if it achieves
+at least the same development accuracy and reduces development
+cross-entropy by at least 0.05.
+
+If multiple alternatives qualify, select the one with the
+lowest development cross-entropy.
+
+This comparison uses only the acquired development labels.
+Hidden pool labels and test labels remain inaccessible.
