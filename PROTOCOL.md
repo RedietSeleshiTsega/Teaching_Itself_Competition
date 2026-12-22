@@ -93,3 +93,39 @@ All final student experiments will use this configuration.
 The supervised-only control will also continue from
 its preceding model, ensuring comparable initialization
 and optimizer update budgets.
+
+
+
+## Final Experimental Design
+
+The final experiment uses seeds 101, 137 and 173, with 100 class-balanced acquired labels per seed and 59,900 unlabelled images. All initial models are trained from random initialization without pretrained weights.
+
+The supervised pilot informed the selection of 500 optimizer updates. Student training uses warm-start initialization, strong augmentation for pseudo-labelled images, and a pseudo-label loss weight of 0.5. These settings are retained across the final verification comparisons.
+
+### Verification comparison
+
+Random selection, confidence, margin, entropy, augmentation agreement and ensemble agreement are compared with and without class caps. A supervised-only retraining control is included.
+
+All verification methods accept 5,000 pseudo-labels in Round 1. The proposed multi-round method is augmentation agreement with class caps. Acceptance increases by 5,000 images per subsequent round.
+
+### Stopping rule
+
+Self-training has a maximum of eight rounds. Training stops when fewer than 2% of predictions across the fixed unlabelled pool change for two consecutive rounds, or when the maximum number of rounds is reached.
+
+The last student is retained without selecting checkpoints based on test accuracy.
+
+### Hypotheses
+
+- Random selection is expected to accept comparatively more incorrect pseudo-labels.
+- Confidence, margin and entropy are expected to improve pseudo-label quality.
+- Augmentation and ensemble agreement are expected to reduce unstable predictions.
+- Class caps are expected to reduce class imbalance, although they may require accepting lower-confidence examples.
+- A confidence threshold of 0.00 is expected to provide maximum coverage but introduce more noise.
+- A threshold of 0.80 is expected to provide a better balance between coverage and reliability.
+- A threshold of 0.95 is expected to improve pseudo-label reliability but may reduce coverage and increase class imbalance.
+
+### Evaluation restrictions
+
+Withheld labels and test labels must not be used for training, filtering, stopping or hyperparameter selection. All final training decisions and checkpoints will be frozen before evaluation.
+
+Final numerical comparisons will report results across all three seeds, including negative results, with the mean and standard deviation.
