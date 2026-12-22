@@ -28,6 +28,8 @@ BATCH_SIZE = 64
 PILOT_COUNT = 5000
 STUDENT_SEED = PILOT_SEED + 1
 
+FINAL_SEEDS = [101, 137, 173]
+
 
 @torch.inference_mode()
 def predict_probabilities(
@@ -289,6 +291,155 @@ def run_training_pilot(smoke=False):
 
         print("\nSmoke test completed. No results saved.")
 
+def run_round_zero():
+    """
+    Establish shared Round 0 teachers for the final study.
+
+    Only acquired training labels and unlabelled images
+    are accessible during this stage.
+    """
+
+    all_images = read_idx("train-images-idx3-ubyte")
+
+    for seed in FINAL_SEEDS:
+
+        print("\n" + "=" * 60)
+        print(f"ROUND 0 — SEED {seed}")
+        print("=" * 60)
+
+        checkpoint_dir = (
+            CHECKPOINT_DIR / "final" / f"seed_{seed}"
+        )
+
+        result_dir = (
+            RESULTS_DIR / "final" / f"seed_{seed}"
+        )
+
+        checkpoint_dir.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        result_dir.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        checkpoint_path = checkpoint_dir / "round_0.pt"
+        result_path = result_dir / "round_0.json"
+
+        # All 100 acquired labels are used for fitting.
+        data = acquire_labels(seed, pilot=False)
+
+        real_images = data["train_images"]
+        real_labels = data["train_labels"]
+
+        pool_ids = data["pool_ids"]
+
+        assert len(real_labels) == 100
+        assert len(pool_ids) == 59900
+
+        # Reuse a completed Round 0 if the script is restarted.
+        if checkpoint_path.exists():
+
+            saved = torch.load(
+                checkpoint_path,
+                map_location="cpu",
+                weights_only=True
+            )
+
+            assert saved["metadata"]["seed"] == seed
+            assert saved["metadata"]["updates"] == UPDATES
+
+            assert torch.equal(
+                saved["pool_ids"],
+                pool_ids
+            )
+
+            with open(result_path, "w") as file:
+                json.dump(
+                    saved["metadata"],
+                    file,
+                    indent=2
+                )
+
+            print("Completed checkpoint found. Skipping.")
+            continue
+
+        # TRAIN THE INITIAL TEACHER
+        teacher, history, elapsed = train_supervised(
+            images=real_images,
+            labels=real_labels,
+            seed=seed,
+            updates=UPDATES,
+            batch_size=BATCH_SIZE
+        )
+
+        # GENERATE predictions using unlabelled images only.
+        pool_images = all_images[pool_ids]
+
+        probabilities = predict_probabilities(
+            teacher,
+            pool_images
+        )
+
+        confidence, predictions = probabilities.max(dim=1)
+
+        # These measurements do not require true pool labels.
+        predicted_class_counts = torch.bincount(
+            predictions,
+            minlength=10
+        )
+
+        metadata = {
+            "seed": seed,
+            "round": 0,
+            "labelled_count": len(real_labels),
+            "pool_count": len(pool_ids),
+            "updates": UPDATES,
+            "batch_size": BATCH_SIZE,
+            "training_seconds": elapsed,
+            "mean_confidence": confidence.mean().item(),
+            "predicted_class_counts": (
+                predicted_class_counts.tolist()
+            ),
+            "history": history
+        }
+
+        artifact = {
+            "state_dict": teacher.state_dict(),
+            "pool_ids": pool_ids,
+            "probabilities": probabilities,
+            "metadata": metadata
+        }
+
+        # Write to a temporary file first to avoid leaving
+        # incomplete checkpoints if training is interrupted.
+        temporary_path = (
+            checkpoint_dir / "round_0.tmp"
+        )
+
+        torch.save(artifact, temporary_path)
+
+        temporary_path.replace(checkpoint_path)
+
+        with open(result_path, "w") as file:
+
+            json.dump(metadata, file, indent=2)
+
+        print(
+            "Mean prediction confidence:",
+            round(metadata["mean_confidence"], 4)
+        )
+
+        print(
+            "Predicted class distribution:",
+            metadata["predicted_class_counts"]
+        )
+
+        print(f"Round 0 saved for seed {seed}.")
+
+    print("\nAll three Round 0 teachers are ready.")
 
 if __name__ == "__main__":
 
@@ -300,6 +451,7 @@ if __name__ == "__main__":
 
     mode.add_argument("--smoke", action="store_true")
     mode.add_argument("--pilot", action="store_true")
+    mode.add_argument("--round-zero", action="store_true")
 
     parser.add_argument("--threads", type=int, default=4)
 
@@ -308,4 +460,11 @@ if __name__ == "__main__":
     torch.set_num_threads(args.threads)
     torch.set_num_interop_threads(1)
 
-    run_training_pilot(smoke=args.smoke)
+
+    if args.round_zero:
+        run_round_zero()
+        
+    else:
+        run_training_pilot(smoke=args.smoke)
+
+    

@@ -144,12 +144,18 @@ def train_supervised(
     batch_size=64,
     learning_rate=0.001,
     validation_images=None,
-    validation_labels=None
+    validation_labels=None,
+    initial_model=None
 ):
 
     set_seed(seed)
 
     model = TeachingCNN()
+
+    # Optionally continue from the preceding model.
+    # The optimizer will still be initialized afresh.
+    if initial_model is not None:
+        model.load_state_dict(initial_model.state_dict())
 
     optimizer = torch.optim.AdamW(
         model.parameters(),
