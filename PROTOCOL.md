@@ -76,3 +76,20 @@ lowest development cross-entropy.
 
 This comparison uses only the acquired development labels.
 Hidden pool labels and test labels remain inaccessible.
+
+## Student training configuration selected
+
+The predefined pilot selection rule selected
+warm initialization with strong pseudo-label augmentation
+and pseudo-label loss weight 0.5.
+
+Compared with fresh initialization:
+
+- Development accuracy: 70% to 75%
+- Development loss: 1.0209 to 0.8992
+
+All final student experiments will use this configuration.
+
+The supervised-only control will also continue from
+its preceding model, ensuring comparable initialization
+and optimizer update budgets.
