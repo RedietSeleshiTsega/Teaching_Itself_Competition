@@ -1,0 +1,78 @@
+{
+  "seed": 2026,
+  "updates": 1000,
+  "batch_size": 64,
+  "training_seconds": 58.88809590000892,
+  "history": [
+    {
+      "update": 100,
+      "train_loss": 0.8576463428139687,
+      "learning_rate": 0.0009757729755660996,
+      "validation_loss": 1.0067129135131836,
+      "validation_accuracy": 0.699999988079071
+    },
+    {
+      "update": 200,
+      "train_loss": 0.2639560038596392,
+      "learning_rate": 0.0009054634122155982,
+      "validation_loss": 0.9668270945549011,
+      "validation_accuracy": 0.699999988079071
+    },
+    {
+      "update": 300,
+      "train_loss": 0.11948485553264618,
+      "learning_rate": 0.0007959536998847736,
+      "validation_loss": 0.7643536329269409,
+      "validation_accuracy": 0.800000011920929
+    },
+    {
+      "update": 400,
+      "train_loss": 0.057598969861865044,
+      "learning_rate": 0.000657963412215599,
+      "validation_loss": 0.8332379460334778,
+      "validation_accuracy": 0.800000011920929
+    },
+    {
+      "update": 500,
+      "train_loss": 0.03683296484872699,
+      "learning_rate": 0.0005050000000000001,
+      "validation_loss": 0.7637525796890259,
+      "validation_accuracy": 0.800000011920929
+    },
+    {
+      "update": 600,
+      "train_loss": 0.022392675690352918,
+      "learning_rate": 0.0003520365877844013,
+      "validation_loss": 0.7673107385635376,
+      "validation_accuracy": 0.800000011920929
+    },
+    {
+      "update": 700,
+      "train_loss": 0.01795815959572792,
+      "learning_rate": 0.00021404630011522598,
+      "validation_loss": 0.7681074142456055,
+      "validation_accuracy": 0.800000011920929
+    },
+    {
+      "update": 800,
+      "train_loss": 0.01458553880918771,
+      "learning_rate": 0.00010453658778440117,
+      "validation_loss": 0.8817553520202637,
+      "validation_accuracy": 0.800000011920929
+    },
+    {
+      "update": 900,
+      "train_loss": 0.013135178089141846,
+      "learning_rate": 3.422702443389906e-05,
+      "validation_loss": 0.8199722170829773,
+      "validation_accuracy": 0.800000011920929
+    },
+    {
+      "update": 1000,
+      "train_loss": 0.012133956807665526,
+      "learning_rate": 1e-05,
+      "validation_loss": 0.7962563633918762,
+      "validation_accuracy": 0.800000011920929
+    }
+  ]
+}
