@@ -1,0 +1,21 @@
+# Dataset
+data/
+
+# Large model checkpoints
+checkpoints/
+*.pt
+*.pth
+*.npz
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Temporary output
+*.log
+.env
