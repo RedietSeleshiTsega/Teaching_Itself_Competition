@@ -251,6 +251,197 @@ def train_supervised(
 
     return model, history, elapsed
 
+def train_student(
+    real_images,
+    real_labels,
+    pseudo_images,
+    pseudo_labels,
+    seed,
+    updates=500,
+    batch_size=64,
+    learning_rate=0.001,
+    pseudo_weight=0.5,
+    strong_augmentation=True,
+    initial_model=None,
+    validation_images=None,
+    validation_labels=None
+):
+    """
+    Train a student using real labels and pseudo-labels.
+
+    initial_model=None:
+        The student starts from random initialization.
+
+    initial_model=teacher:
+        The student starts from the teacher's weights.
+
+    In both cases, the optimizer is initialized afresh.
+    """
+
+    if len(pseudo_labels) == 0:
+        raise ValueError("No pseudo-labelled examples available.")
+
+    set_seed(seed)
+
+    model = TeachingCNN()
+
+    # Optional warm-start initialization
+    if initial_model is not None:
+        model.load_state_dict(initial_model.state_dict())
+
+    # Same optimizer and schedule as supervised training
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=learning_rate,
+        weight_decay=0.01
+    )
+
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer,
+        T_max=updates,
+        eta_min=0.00001
+    )
+
+    criterion = nn.CrossEntropyLoss()
+
+    real_generator = torch.Generator().manual_seed(seed + 1)
+    pseudo_generator = torch.Generator().manual_seed(seed + 2)
+
+    real_aug_generator = torch.Generator().manual_seed(seed + 3)
+    pseudo_aug_generator = torch.Generator().manual_seed(seed + 4)
+
+    # Maintain equal real and pseudo-labelled batch sizes
+    real_count = batch_size // 2
+    pseudo_count = batch_size - real_count
+
+    history = []
+    running_loss = 0.0
+    running_real_loss = 0.0
+    running_pseudo_loss = 0.0
+    interval_count = 0
+
+    start_time = time.perf_counter()
+
+    for update in range(1, updates + 1):
+
+        model.train()
+
+        # Sample real labelled examples
+        real_indices = torch.randint(
+            len(real_labels),
+            (real_count,),
+            generator=real_generator
+        )
+
+        # Sample pseudo-labelled examples
+        pseudo_indices = torch.randint(
+            len(pseudo_labels),
+            (pseudo_count,),
+            generator=pseudo_generator
+        )
+
+        # Apply weaker augmentation to real labelled images
+        real_batch = augment_batch(
+            real_images[real_indices],
+            real_aug_generator,
+            strong=False
+        )
+
+        # Apply the chosen augmentation to pseudo-labelled images
+        pseudo_batch = augment_batch(
+            pseudo_images[pseudo_indices],
+            pseudo_aug_generator,
+            strong=strong_augmentation
+        )
+
+        batch_images = torch.cat([
+            real_batch,
+            pseudo_batch
+        ], dim=0)
+
+        optimizer.zero_grad()
+
+        logits = model(batch_images)
+
+        real_logits = logits[:real_count]
+        pseudo_logits = logits[real_count:]
+
+        real_loss = criterion(
+            real_logits,
+            real_labels[real_indices]
+        )
+
+        pseudo_loss = criterion(
+            pseudo_logits,
+            pseudo_labels[pseudo_indices]
+        )
+
+        # Reduce the influence of potentially incorrect pseudo-labels.
+        # Normalize the combined loss by the total weight.
+        loss = (
+            real_loss + pseudo_weight * pseudo_loss
+        ) / (1 + pseudo_weight)
+
+        loss.backward()
+
+        optimizer.step()
+        scheduler.step()
+
+        running_loss += loss.item()
+        running_real_loss += real_loss.item()
+        running_pseudo_loss += pseudo_loss.item()
+
+        interval_count += 1
+
+        if update % 100 == 0 or update == updates:
+
+            record = {
+                "update": update,
+                "train_loss": running_loss / interval_count,
+                "real_loss": running_real_loss / interval_count,
+                "pseudo_loss": running_pseudo_loss / interval_count,
+                "learning_rate": optimizer.param_groups[0]["lr"]
+            }
+
+            if validation_images is not None:
+
+                val_loss, val_accuracy = evaluate(
+                    model,
+                    validation_images,
+                    validation_labels
+                )
+
+                record["validation_loss"] = val_loss
+                record["validation_accuracy"] = val_accuracy
+
+                print(
+                    f"Update {update}/{updates} | "
+                    f"Loss: {record['train_loss']:.4f} | "
+                    f"Val loss: {val_loss:.4f} | "
+                    f"Val accuracy: {val_accuracy * 100:.2f}%"
+                )
+
+            else:
+
+                print(
+                    f"Update {update}/{updates} | "
+                    f"Loss: {record['train_loss']:.4f} | "
+                    f"Real loss: {record['real_loss']:.4f} | "
+                    f"Pseudo loss: {record['pseudo_loss']:.4f}"
+                )
+
+            history.append(record)
+
+            running_loss = 0.0
+            running_real_loss = 0.0
+            running_pseudo_loss = 0.0
+            interval_count = 0
+
+    elapsed = time.perf_counter() - start_time
+
+    print(f"Student training time: {elapsed:.2f} seconds")
+
+    return model, history, elapsed
 
 def main():
 
