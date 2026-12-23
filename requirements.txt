@@ -1,8 +1,16 @@
-# Install matching CPU PyTorch separately using its official wheel index.
-# Runtime tested: torch 2.16.0+cpu, numpy 2.3.5, matplotlib 3.10.8.
+# Final experimental environment:
+# NVIDIA Tesla T4 GPU (Google Colab)
+# PyTorch 2.14.1+cu130
+# CUDA 13.0
+#
+# Install the appropriate CPU or CUDA build of PyTorch
+# for your environment using:
+# https://pytorch.org/get-started/locally/
+
+torch
 numpy
 matplotlib
-# Optional for viewing the notebook:
+
+# Optional: for running the analysis notebook
 # jupyter
-# Optional to regenerate the PDF (not required to train or evaluate):
-# reportlab
+# ipykernel
